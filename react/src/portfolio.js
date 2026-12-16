@@ -78,8 +78,6 @@ const skills = [
       ['JavaScript', 'JS'],
       ['TypeScript', 'TS'],
       ['C/C++', 'C++'],
-      ['HTML', 'HTML'],
-      ['CSS', 'CSS'],
     ],
   },
   {
@@ -99,6 +97,8 @@ const skills = [
   {
     name: 'Others',
     items: [
+      ['HTML', '</>'],
+      ['CSS', '#'],
       ['AI/ML', '✦'],
       ['NLP/Chatbot', '💬'],
       ['MongoDB', '◈'],

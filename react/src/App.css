@@ -150,3 +150,260 @@ main {
     margin-top: 4em;
   }
 }
+
+.app {
+  font-family: 'Poppins', system-ui, sans-serif;
+  --clr-line: color-mix(in srgb, var(--clr-fg) 16%, transparent);
+  --clr-tint: color-mix(in srgb, var(--clr-primary) 13%, transparent);
+  --portfolio-glow: var(--clr-tint);
+  background-image: radial-gradient(ellipse 37rem 24rem at 50% 12rem, var(--portfolio-glow), transparent);
+  transition: background-color 280ms ease, color 280ms ease, --portfolio-glow 280ms ease;
+}
+
+.app.light {
+  --clr-bg: #f8faff;
+  --clr-fg: #43516a;
+  --clr-fg-alt: #171f32;
+  --clr-primary: #245bd1;
+  --shadow: 0 10px 28px rgba(27, 49, 92, 0.08);
+}
+
+.app.dark {
+  --clr-bg: #121827;
+  --clr-bg-alt: #1a2335;
+  --clr-fg: #c0cce0;
+  --clr-fg-alt: #f0f4ff;
+  --clr-primary: #9bb8ff;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.app :focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 4px;
+}
+
+.app .header {
+  height: 4.75rem;
+  border-bottom: 1px solid var(--clr-line);
+}
+
+.app .header h3 {
+  font-size: clamp(0.95rem, 3vw, 1.22rem);
+}
+
+.app .about {
+  align-items: center;
+  justify-content: center;
+  min-height: min(39rem, 82svh);
+  height: auto;
+  margin: 0;
+  padding: clamp(4.5rem, 11vw, 8rem) 1rem 3rem;
+  text-align: center;
+}
+
+.app .about__greeting {
+  font-size: clamp(2.7rem, 7.5vw, 5.3rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+
+.app .about__role {
+  margin: 0.65rem 0 0;
+  font-size: clamp(1.04rem, 2.6vw, 1.4rem);
+  font-weight: 500;
+}
+
+.app .about__desc {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+}
+
+.app .about__contact {
+  margin-top: 1.55rem;
+}
+
+.app .about__contact:empty {
+  display: none;
+}
+
+.app .btn-rounded-white {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--clr-primary);
+  background-color: var(--clr-tint);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.app .btn-rounded-white:hover {
+  background-color: var(--clr-fg-alt);
+  color: var(--clr-bg);
+  transform: translateY(-3px);
+}
+
+.app .arrow,
+.app .arrow:hover {
+  margin: clamp(2rem, 8vh, 4.5rem) auto 0;
+  background: transparent;
+  color: var(--clr-primary);
+  transform: none;
+}
+
+.app .arrow a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.4rem;
+  transition: transform 180ms ease;
+}
+
+.app .arrow a:hover {
+  transform: translateY(0.2rem);
+}
+
+.app .arrow svg {
+  font-size: 2rem;
+}
+
+.app .nav__theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--clr-line);
+  border-radius: 0.5rem;
+}
+
+.app .nav__theme svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.app #skills {
+  scroll-margin-top: 1.5rem;
+}
+
+.app .section__title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+
+.app .skills__group,
+.app .projects__grid .project {
+  border: 1px solid var(--clr-line);
+  border-radius: 1rem;
+  transition: background-color 280ms ease, border-color 200ms ease, box-shadow 200ms ease,
+    color 280ms ease, transform 200ms ease;
+}
+
+.app .skills__list-item {
+  border-color: var(--clr-line);
+  background-color: var(--clr-tint);
+}
+
+.app .skills__icon {
+  background-color: var(--clr-primary);
+}
+
+.app .projects__grid .project {
+  padding: clamp(1rem, 3vw, 1.55rem);
+  text-align: left;
+}
+
+.app .project h3 {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.app .project__description {
+  font-size: 0.94rem;
+}
+
+.app .project__stack {
+  justify-content: flex-start;
+  gap: 0.4rem;
+}
+
+.app .project__stack-item {
+  margin: 0;
+  padding: 0.24rem 0.55rem;
+  border: 1px solid var(--clr-line);
+}
+
+.app .project__stack-item:hover {
+  color: var(--clr-fg-alt);
+  background-color: var(--clr-tint);
+}
+
+.app .skills__group:hover,
+.app .project:hover,
+.app .project:focus-within {
+  border-color: var(--clr-primary);
+}
+
+.section-revealed {
+  animation: section-rise 550ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@keyframes section-rise {
+  from { opacity: 0.45; transform: translateY(0.8rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .app .nav__list {
+    background-color: var(--clr-bg);
+    margin-right: 0;
+  }
+}
+
+@property --portfolio-glow {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+.app h1,
+.app h2,
+.app h3,
+.app .about__name,
+.app .link {
+  transition: color 280ms ease;
+}
+
+.app .header,
+.app .nav__theme,
+.app .skills__list-item,
+.app .skills__icon,
+.app .project__stack-item {
+  transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease,
+    transform 180ms ease;
+}
+
+.app .projects__grid {
+  transition: background-color 280ms ease;
+}
+
+.app .nav__theme:hover,
+.app .nav__theme:focus-visible {
+  background-color: var(--clr-tint);
+  border-color: var(--clr-primary);
+}
+
+.app .skills__list-item:hover {
+  border-color: var(--clr-primary);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .app .nav__list {
+    animation: nav-appear 200ms ease-out both;
+  }
+}
+
+@keyframes nav-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

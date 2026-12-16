@@ -56,20 +56,14 @@ const Navbar = () => {
         ) : null}
       </ul>
       
-      <a
-        href='#contact'
-        onClick={toggleTheme}
-        className='btn btn--icon'
-      >
-       Theme 
-      </a>
       <button
         type='button'
         onClick={toggleTheme}
         className='btn btn--icon nav__theme'
-        aria-label='toggle theme'
+        aria-label={themeName === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       >
-       {themeName === 'dark' ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
+        {themeName === 'dark' ? <WbSunnyRoundedIcon /> : <Brightness2Icon />}
+        <span>Theme</span>
       </button>
 
       <button
