@@ -2,23 +2,24 @@ import { createContext, useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
 const ThemeContext = createContext()
+const darkModeQuery = '(prefers-color-scheme: dark)'
 
 const ThemeProvider = ({ children }) => {
-  const [themeName, setThemeName] = useState('light')
+  const [themeName, setThemeName] = useState(() =>
+    window.matchMedia(darkModeQuery).matches ? 'dark' : 'light'
+  )
 
   useEffect(() => {
-    const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    setThemeName(darkMediaQuery.matches ? 'dark' : 'light')
-    darkMediaQuery.addEventListener('change', (e) => {
-      setThemeName(e.matches ? 'dark' : 'light')
-    });
-    setThemeName('light');
+    const preference = window.matchMedia(darkModeQuery)
+    const updateTheme = ({ matches }) => setThemeName(matches ? 'dark' : 'light')
+
+    preference.addEventListener('change', updateTheme)
+    updateTheme(preference)
+    return () => preference.removeEventListener('change', updateTheme)
   }, [])
 
   const toggleTheme = () => {
-    const name = themeName === 'dark' ? 'light' : 'dark'
-    localStorage.setItem('themeName', name)
-    setThemeName(name)
+    setThemeName((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')
   }
 
   return (
