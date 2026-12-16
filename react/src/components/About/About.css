@@ -65,3 +65,16 @@
   background-color: var(--clr-primary);
   color: white;
 }
+
+.about .animate__fadeIn,
+.about .animate__fadeInUp {
+  animation-duration: 750ms !important;
+}
+
+.about__greeting.animate__fadeInUp {
+  animation-delay: 400ms;
+}
+
+.about__role.animate__fadeInUp {
+  animation-delay: 600ms;
+}

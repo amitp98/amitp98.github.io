@@ -1,7 +1,56 @@
+.projects__row + .projects__row {
+  margin-top: 2em;
+}
+
 .projects__grid {
-  max-width: 1100px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
-  grid-gap: 2em;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2em;
+}
+
+.projects__grid .project {
+  min-width: 0;
+  width: 100%;
+  background-color: var(--clr-bg-alt);
+}
+
+@media (min-width: 42rem) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 42rem) {
+  .projects {
+    padding-bottom: 24vh;
+  }
+
+  .projects__row {
+    position: sticky;
+    top: 3rem;
+  }
+
+  .projects__row + .projects__row {
+    margin-top: 35vh;
+    top: 4.5rem;
+  }
+
+  .projects__row:focus-within {
+    z-index: 1;
+  }
+
+  .projects__grid {
+    background-color: var(--clr-bg);
+  }
+
+  .projects__row:not(:last-child) .projects__grid {
+    transform-origin: center top;
+    transform: scale(var(--project-stack-scale, 1));
+  }
 }
