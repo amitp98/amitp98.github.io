@@ -1,4 +1,3 @@
-import uniqid from 'uniqid'
 import { skills } from '../../portfolio'
 import './Skills.css'
 
@@ -8,13 +7,19 @@ const Skills = () => {
   return (
     <section className='section skills' id='skills'>
       <h2 className='section__title'>Skills</h2>
-      <ul className='skills__list'>
-        {skills.map((skill) => (
-          <li key={uniqid()} className='skills__list-item btn'>
-            {skill}
-          </li>
-        ))}
-      </ul>
+      {skills.map(({ name, items }) => (
+        <div className='skills__group' key={name}>
+          <h3>{name}</h3>
+          <ul className='skills__list'>
+            {items.map(([label, icon]) => (
+              <li className='skills__list-item' key={label}>
+                <span className='skills__icon' aria-hidden='true'>{icon}</span>
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   )
 }

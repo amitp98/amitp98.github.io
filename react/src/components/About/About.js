@@ -71,7 +71,7 @@ const About = () => {
         )}
       </div>
       <div className='arrow center animate__animated animate__fadeIn animate__delay-1s'>
-        <a href='#projects'  >
+        <a href='#skills' aria-label='View skills'>
           <ArrowDownwardIcon fontSize='large' />
         </a>
     </div>
