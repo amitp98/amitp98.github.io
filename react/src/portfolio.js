@@ -21,7 +21,7 @@ const projects = [
   // projects can be added an removed
   // if there are no projects, Projects section won't show up
   {
-    name: '(Ministry of Statistics, GoI) Digitalization of CPI',
+    name: 'Digitalization of CPI (Ministry of Statistics, GoI)',
     description:
       'Digitalization of Consumer Price Index (CPI) data collection and administration for rural and urban sectors through cross-platform mobile applications.',
     stack: ['Ionic framework', 'TypeScript'],
@@ -37,19 +37,19 @@ const projects = [
     // livePreview: 'https://github.com',
   },
   {
-    name: 'Sentiment analysis',
-    description:
-      'Sentiment analysis on IMDb movie reviews to classify them as positive or negative. Applied standard NLP steps and language understanding algorithms to predict user sentiments.',
-    stack: ['Python', 'NLP/ML'],
-    // sourceCode: 'https://github.com',
-    // livePreview: 'https://github.com',
-  },
-  {
     name: 'Voting system using Blockchain',
     description:
       'Voting portal based on Blockchain network created using Hyperledger Fabric.',
     stack: ['Hyperledger Fabric', 'TypeScript'],
     sourceCode: 'https://github.com/amitp98/E-Voting-portal-using-Hyperledger-Fabric-Blockchain',
+    // livePreview: 'https://github.com',
+  },
+  {
+    name: 'Sentiment analysis',
+    description:
+      'Sentiment analysis on IMDb movie reviews to classify them as positive or negative. Applied standard NLP steps and language understanding algorithms to predict user sentiments.',
+    stack: ['Python', 'NLP/ML'],
+    // sourceCode: 'https://github.com',
     // livePreview: 'https://github.com',
   },
   {

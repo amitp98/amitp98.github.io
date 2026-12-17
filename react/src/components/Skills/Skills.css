@@ -1,6 +1,7 @@
 .skills__group {
   margin: 1.25rem auto 0;
-  max-width: 48rem;
+  width: fit-content;
+  max-width: min(100%, 48rem);
   padding: clamp(0.9rem, 3vw, 1.5rem);
   border-radius: 0.625rem;
   background-color: var(--clr-bg-alt);
@@ -8,12 +9,14 @@
 }
 
 .skills__group h3 {
+  text-align: center;
   margin-bottom: 0.8rem;
   font-size: 1.1rem;
 }
 
 .skills__list {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.55rem;
 }

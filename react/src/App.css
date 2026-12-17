@@ -372,7 +372,14 @@ main {
   flex-direction: column;
   padding: clamp(1rem, 3vw, 1.55rem);
   border-color: color-mix(in srgb, var(--clr-fg) 24%, transparent);
-  text-align: left;
+  text-align: center;
+}
+
+.app .skills__group > h3,
+.app .project > h3 {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--clr-line);
+  transition: border-color var(--theme-duration) var(--motion-ease);
 }
 
 .app .project h3 {
