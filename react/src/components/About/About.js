@@ -23,21 +23,15 @@ const TypedText = ({ text, delay = 0, interval }) => (
 
 const About = () => {
   const { name, role, description, resume, social } = about
-  const nameDelay = 770
+  const nameDelay = 270
   const nameInterval = 30
   const revealDelay = name ? nameDelay + Array.from(name).length * nameInterval + 60 : 500
 
   return (
     <div className='about center' style={{ '--intro-reveal-delay': `${revealDelay}ms` }}>
-      <div className='about__prompt' aria-hidden='true'>
-        <span>$</span>
-        <span className='about__command'>
-          <TypedText text='whoami' delay={100} interval={65} />
-        </span>
-      </div>
       {name && (
         <h1 className='about__greeting'>
-          <TypedText text='Hi, I am ' delay={500} interval={30} />
+          <TypedText text='Hi, I am ' interval={30} />
           <span className='about__name'>
             <TypedText text={`${name}.`} delay={nameDelay} interval={nameInterval} />
           </span>

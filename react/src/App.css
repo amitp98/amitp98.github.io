@@ -195,15 +195,17 @@ main {
 }
 
 .app .about {
+  position: relative;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100svh - var(--header-height));
   height: auto;
   margin: 0;
   --intro-top-space: clamp(1.5rem, 11vw - 3rem, 5rem);
   --intro-lift: min(3rem, var(--intro-top-space));
-  padding: calc(var(--intro-top-space) - var(--intro-lift)) 1rem calc(12rem + var(--intro-lift));
+  --intro-arrow-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  padding: calc(var(--intro-top-space) - var(--intro-lift)) 1rem calc(var(--intro-arrow-bottom) + 3.75rem);
   text-align: center;
 }
 
@@ -282,7 +284,12 @@ main {
 
 .app .arrow,
 .app .arrow:hover {
-  margin: 25rem auto 0;
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--intro-arrow-bottom);
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
   background: transparent;
   color: var(--clr-primary);
   transform: none;
@@ -536,48 +543,6 @@ main {
 @keyframes about-type {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-.app .about__prompt {
-  display: flex;
-  align-items: center;
-  gap: 0.65ch;
-  margin-bottom: 1rem;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--clr-line);
-  border-radius: 0.45rem;
-  background-color: var(--clr-tint);
-  color: var(--clr-fg-alt);
-  font: 500 0.9rem/1.4 ui-monospace, monospace;
-  animation: about-prompt-out 220ms var(--motion-ease)
-    calc(var(--intro-arrow-delay) + var(--animate-duration, 1s)) forwards;
-  transition:
-    background-color var(--theme-duration) var(--motion-ease),
-    border-color var(--theme-duration) var(--motion-ease),
-    color var(--theme-duration) var(--motion-ease);
-}
-
-@keyframes about-prompt-out {
-  to { opacity: 0; visibility: hidden; }
-}
-
-.app .about__prompt span {
-  background-color: transparent;
-}
-
-.about__command::after {
-  content: '';
-  display: inline-block;
-  height: 1em;
-  margin-left: 0.15ch;
-  border-right: 0.12em solid transparent;
-  vertical-align: -0.12em;
-  animation: about-cursor 580ms step-end 100ms 3;
-}
-
-@keyframes about-cursor {
-  from { border-right-color: currentColor; }
-  50% { border-right-color: transparent; }
 }
 
 .app :where(a[href]) {
