@@ -201,7 +201,9 @@ main {
   min-height: calc(100svh - var(--header-height));
   height: auto;
   margin: 0;
-  padding: clamp(4.5rem, 11vw, 8rem) 1rem 3rem;
+  --intro-top-space: clamp(1.5rem, 11vw - 3rem, 5rem);
+  --intro-lift: min(3rem, var(--intro-top-space));
+  padding: calc(var(--intro-top-space) - var(--intro-lift)) 1rem calc(12rem + var(--intro-lift));
   text-align: center;
 }
 
@@ -280,7 +282,7 @@ main {
 
 .app .arrow,
 .app .arrow:hover {
-  margin: clamp(2rem, 8vh, 4.5rem) auto 0;
+  margin: 20rem auto 0;
   background: transparent;
   color: var(--clr-primary);
   transform: none;
@@ -594,4 +596,19 @@ main {
 .app :is(a[href], button:enabled):active {
   scale: 0.94;
   transition-duration: var(--theme-duration), var(--theme-duration), var(--theme-duration), var(--interaction-duration), 0ms;
+}
+
+@media (max-width: 600px) {
+  .app {
+    overflow-x: clip;
+  }
+
+  .app main,
+  .app .header {
+    width: 100%;
+  }
+
+  .app .header {
+    padding-inline: 2.5%;
+  }
 }
