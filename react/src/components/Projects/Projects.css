@@ -27,29 +27,12 @@
 }
 
 @media (min-width: 42rem) {
-  .projects {
-    padding-bottom: 24vh;
-  }
-
-  .projects__row {
-    position: sticky;
-    top: 3rem;
-  }
-
-  .projects__row + .projects__row {
-    top: 4.5rem;
-  }
-
-  .projects__row:focus-within {
-    z-index: 1;
-  }
-
   .projects__grid {
     background-color: var(--clr-bg);
   }
 
   .projects__row:not(:last-child) .projects__grid {
-    transform-origin: center top;
+    transform-origin: center bottom;
     transform: scale(var(--project-stack-scale, 1));
   }
 }

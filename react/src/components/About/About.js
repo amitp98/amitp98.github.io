@@ -4,18 +4,47 @@ import ArrowDownwardIcon from '@material-ui/icons/ArrowDownward'
 import { about } from '../../portfolio'
 import './About.css'
 
+const TypedText = ({ text, delay = 0, interval }) => (
+  <>
+    <span className='about__spoken'>{text}</span>
+    <span aria-hidden='true'>
+      {Array.from(text, (character, index) => (
+        <span
+          key={index}
+          className='about__character'
+          style={{ animationDelay: `${delay + index * interval}ms` }}
+        >
+          {character}
+        </span>
+      ))}
+    </span>
+  </>
+)
+
 const About = () => {
   const { name, role, description, resume, social } = about
+  const nameDelay = 770
+  const nameInterval = 30
+  const revealDelay = name ? nameDelay + Array.from(name).length * nameInterval + 60 : 500
 
   return (
-    <div className='about center'>
+    <div className='about center' style={{ '--intro-reveal-delay': `${revealDelay}ms` }}>
+      <div className='about__prompt' aria-hidden='true'>
+        <span>$</span>
+        <span className='about__command'>
+          <TypedText text='whoami' delay={100} interval={65} />
+        </span>
+      </div>
       {name && (
-          <h1 className='about__greeting animate__animated animate__fadeInUp animate__delay-400ms'>
-          Hi, I am <span className='about__name'>{name}.</span>
-          </h1>
+        <h1 className='about__greeting'>
+          <TypedText text='Hi, I am ' delay={500} interval={30} />
+          <span className='about__name'>
+            <TypedText text={`${name}.`} delay={nameDelay} interval={nameInterval} />
+          </span>
+        </h1>
       )}
- 
-      {role && <h2 className='about__role'>A {role}.</h2>}
+
+      {role && <h2 className='about__role animate__animated animate__fadeInUp'>A {role}.</h2>}
       <h3 className='about__role animate__animated animate__fadeInUp animate__delay-600ms'>
         Welcome to my website!
       </h3>
