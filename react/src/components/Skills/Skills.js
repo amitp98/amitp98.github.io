@@ -11,9 +11,13 @@ const Skills = () => {
         <div className='skills__group' key={name}>
           <h3>{name}</h3>
           <ul className='skills__list'>
-            {items.map(([label, icon]) => (
+            {items.map(([label, icon, logo]) => (
               <li className='skills__list-item' key={label}>
-                <span className='skills__icon' aria-hidden='true'>{icon}</span>
+                {logo ? (
+                  <img className='skills__logo' src={`./static/skills/${logo}.svg`} alt='' width='22' height='22' />
+                ) : (
+                  <span className='skills__icon' aria-hidden='true'>{icon}</span>
+                )}
                 {label}
               </li>
             ))}
