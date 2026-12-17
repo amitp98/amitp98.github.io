@@ -452,8 +452,12 @@
   animation-delay: calc(var(--intro-reveal-delay) + 100ms);
 }
 
+.app .about {
+  --intro-arrow-delay: calc(var(--intro-reveal-delay) + 200ms);
+}
+
 .app .arrow.animate__fadeIn {
-  animation-delay: calc(var(--intro-reveal-delay) + 200ms);
+  animation-delay: var(--intro-arrow-delay);
 }
 
 .app .about__greeting span {
@@ -489,10 +493,16 @@
   background-color: var(--clr-tint);
   color: var(--clr-fg-alt);
   font: 500 0.9rem/1.4 ui-monospace, monospace;
+  animation: about-prompt-out 220ms var(--motion-ease)
+    calc(var(--intro-arrow-delay) + var(--animate-duration, 1s)) forwards;
   transition:
     background-color var(--theme-duration) var(--motion-ease),
     border-color var(--theme-duration) var(--motion-ease),
     color var(--theme-duration) var(--motion-ease);
+}
+
+@keyframes about-prompt-out {
+  to { opacity: 0; visibility: hidden; }
 }
 
 .app .about__prompt span {
@@ -521,4 +531,35 @@
   padding: 2px;
   border-radius: 0.25rem;
   background-color: #fff;
+}
+
+.project__actions .link[aria-label="source code"]::before {
+  content: none;
+}
+
+.project__actions .link--icon::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.4rem);
+  inset-inline-start: 50%;
+  transform: translate(-50%, -0.2rem);
+  width: max-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.3rem;
+  background-color: var(--clr-fg);
+  color: var(--clr-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+}
+
+.project__actions .link--icon:is(:hover, :focus-visible)::after {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  opacity: 1;
 }

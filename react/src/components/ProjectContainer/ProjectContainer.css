@@ -42,3 +42,34 @@
 .project .link--icon {
   margin-left: 0.5em;
 }
+
+.project__actions .link[aria-label="source code"]::before {
+  content: none;
+}
+
+.project__actions .link--icon::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.4rem);
+  inset-inline-start: 50%;
+  transform: translate(-50%, -0.2rem);
+  width: max-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.3rem;
+  background-color: var(--clr-fg);
+  color: var(--clr-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+}
+
+.project__actions .link--icon:is(:hover, :focus-visible)::after {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  opacity: 1;
+}

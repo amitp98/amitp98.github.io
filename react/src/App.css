@@ -508,8 +508,12 @@ main {
   animation-delay: calc(var(--intro-reveal-delay) + 100ms);
 }
 
+.app .about {
+  --intro-arrow-delay: calc(var(--intro-reveal-delay) + 200ms);
+}
+
 .app .arrow.animate__fadeIn {
-  animation-delay: calc(var(--intro-reveal-delay) + 200ms);
+  animation-delay: var(--intro-arrow-delay);
 }
 
 .app .about__greeting span {
@@ -545,10 +549,16 @@ main {
   background-color: var(--clr-tint);
   color: var(--clr-fg-alt);
   font: 500 0.9rem/1.4 ui-monospace, monospace;
+  animation: about-prompt-out 220ms var(--motion-ease)
+    calc(var(--intro-arrow-delay) + var(--animate-duration, 1s)) forwards;
   transition:
     background-color var(--theme-duration) var(--motion-ease),
     border-color var(--theme-duration) var(--motion-ease),
     color var(--theme-duration) var(--motion-ease);
+}
+
+@keyframes about-prompt-out {
+  to { opacity: 0; visibility: hidden; }
 }
 
 .app .about__prompt span {

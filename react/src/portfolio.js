@@ -9,7 +9,7 @@ const about = {
   name: 'Amit',
   // role: 'Full Stack Developer',
   description:
-    'Experienced Software Developer with strong problem-solving skills and the ability to adapt quickly to new technologies.',
+    'Senior Software Developer with strong problem-solving skills and the ability to adapt quickly to new technologies.',
   // resume: 'https://amitp98.github.io/',
   social: {
     // linkedin: 'https://linkedin.com/',
