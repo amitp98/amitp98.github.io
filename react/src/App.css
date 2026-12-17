@@ -282,7 +282,7 @@ main {
 
 .app .arrow,
 .app .arrow:hover {
-  margin: 20rem auto 0;
+  margin: 25rem auto 0;
   background: transparent;
   color: var(--clr-primary);
   transform: none;
@@ -610,5 +610,9 @@ main {
 
   .app .header {
     padding-inline: 2.5%;
+  }
+
+  .app .about {
+    padding-top: 1.5rem;
   }
 }
