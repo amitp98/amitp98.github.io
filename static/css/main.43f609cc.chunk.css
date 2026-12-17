@@ -606,4 +606,9 @@
   .app .about {
     padding-top: 1.5rem;
   }
+
+  .app #skills,
+  .app #projects {
+    padding-inline: 1rem;
+  }
 }
