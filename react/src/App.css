@@ -141,10 +141,6 @@ main {
   color: var(--clr-primary);
 }
 
-.btn--icon:active {
-  transform: translateY(-5px);
-}
-
 @media (max-width: 600px) {
   .section {
     margin-top: 4em;
@@ -327,11 +323,6 @@ main {
 .app .nav__theme svg,
 .app .nav__theme svg path {
   background-color: transparent;
-}
-
-.app .nav__theme:active,
-.app .btn-rounded-white:active {
-  transform: scale(0.97);
 }
 
 @keyframes theme-icon-enter {
@@ -585,4 +576,22 @@ main {
 @keyframes about-cursor {
   from { border-right-color: currentColor; }
   50% { border-right-color: transparent; }
+}
+
+.app :where(a[href]) {
+  display: inline-block;
+}
+
+.app :is(a[href], button:enabled) {
+  transition:
+    background-color var(--theme-duration) var(--motion-ease),
+    border-color var(--theme-duration) var(--motion-ease),
+    color var(--theme-duration) var(--motion-ease),
+    transform var(--interaction-duration) var(--motion-ease),
+    scale var(--interaction-duration) var(--motion-ease);
+}
+
+.app :is(a[href], button:enabled):active {
+  scale: 0.94;
+  transition-duration: var(--theme-duration), var(--theme-duration), var(--theme-duration), var(--interaction-duration), 0ms;
 }

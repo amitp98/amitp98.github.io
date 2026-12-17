@@ -129,7 +129,17 @@ return Object(s.jsxs)("div",{className:"about center",style:{"--intro-reveal-del
       }, name))
     ]
   });
-}),J=n(11),B=n.n(J),G=(n(39),function(){var e=Object(c.useState)(!1),t=Object(i.a)(e,2),n=t[0],a=t[1];return Object(c.useEffect)((function(){var e=function(){return window.pageYOffset>500?a(!0):a(!1)};return window.addEventListener("scroll",e),function(){return window.removeEventListener("scroll",e)}}),[]),n?Object(s.jsx)("div",{className:"scroll-top",children:Object(s.jsx)("a",{href:"#top",children:Object(s.jsx)(B.a,{fontSize:"large"})})}):null}),z=(n(40),function(){return h.email?Object(s.jsxs)("section",{className:"section contact center",id:"contact",children:[Object(s.jsx)("h2",{className:"section__title",children:"Contact"}),Object(s.jsx)("a",{href:"mailto:".concat(h.email),children:Object(s.jsx)("span",{type:"button",className:"btn btn--outline",children:"Email me"})})]}):null}),R=(n(41),function(){return Object(s.jsxs)("footer",{className:"footer",children:[Object(s.jsx)("div",{children:Object(s.jsx)("a",{href:"#top",className:"footer_btn",children:Object(s.jsx)(B.a,{fontSize:"large"})})}),Object(s.jsxs)("p",{className:"footer_txt",children:[" GitHub Portfolio developed using ReactJS and hosted on GitHub Pages | ",(new Date).getFullYear()]}),Object(s.jsx)("p",{className:"footer_txt",children:Object(s.jsx)("a",{href:"#top",children:Object(s.jsx)("img",{alt:"",src:"https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Famitp98.github.io&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Views (Today and Total)&edge_flat=false"})})})]})}),V=(n(42),n(43),function(){var e=Object(c.useContext)(r),t=Object(i.a)(e,1)[0].themeName;
+}),J=n(11),B=n.n(J),G=(n(39),function(){var e=Object(c.useState)(!1),t=Object(i.a)(e,2),n=t[0],a=t[1];return Object(c.useEffect)((function(){var e=function(){return window.pageYOffset>500?a(!0):a(!1)};return window.addEventListener("scroll",e),function(){return window.removeEventListener("scroll",e)}}),[]),n?Object(s.jsx)("div",{className:"scroll-top",children:Object(s.jsx)("a",{href:"#top",children:Object(s.jsx)(B.a,{fontSize:"large"})})}):null}),z=(n(40),function(){return h.email?Object(s.jsxs)("section",{className:"section contact center",id:"contact",children:[Object(s.jsx)("h2",{className:"section__title",children:"Contact"}),Object(s.jsx)("a",{href:"mailto:".concat(h.email),children:Object(s.jsx)("span",{type:"button",className:"btn btn--outline",children:"Email me"})})]}):null}),R=(n(41),function(){return Object(s.jsxs)("footer",{className:"footer",children:[Object(s.jsx)("div",{children:Object(s.jsx)("a",{href:"#top",className:"footer_btn",children:Object(s.jsx)(B.a,{fontSize:"large"})})}),Object(s.jsxs)("p",{className:"footer_txt",children:[" GitHub Portfolio developed using ReactJS and hosted on GitHub Pages | ",(new Date).getFullYear()]}),Object(s.jsx)("p",{className:"footer_txt",children:Object(s.jsx)("a",{href:"#top",children:Object(s.jsx)("img",{alt:"",src:"https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Famitp98.github.io&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Views (Today and Total)&edge_flat=false"})})})]})}),clickAnimations=new WeakMap(),animateClick=({ target }) => {
+  const control = target.closest?.('a[href], button:enabled')
+  if (!control?.animate) return
+
+  clickAnimations.get(control)?.cancel()
+  const animation = control.animate(
+    [{ scale: '0.9' }, { scale: '1.035', offset: 0.55 }, { scale: '1' }],
+    { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+  )
+  clickAnimations.set(control, animation)
+},V=(n(42),n(43),function(){var e=Object(c.useContext)(r),t=Object(i.a)(e,1)[0].themeName;
   const mainRef = c.useRef(null)
 
   c.useEffect(() => {
@@ -150,4 +160,4 @@ return Object(s.jsxs)("div",{className:"about center",style:{"--intro-reveal-del
     return () => observer.disconnect()
   }, [])
 
-return Object(s.jsxs)("div",{id:"top",className:"".concat(t," app"),children:[Object(s.jsx)(N,{}),Object(s.jsxs)("main",{ref:mainRef,children:[Object(s.jsx)(I,{}),Object(s.jsx)(D,{}),Object(s.jsx)(H,{}),Object(s.jsx)(z,{})]}),Object(s.jsx)(G,{}),Object(s.jsx)(R,{})]})});n(44);Object(a.render)(Object(s.jsx)(l,{children:Object(s.jsx)(V,{})}),document.getElementById("root"))}},[[46,1,2]]]);
+return Object(s.jsxs)("div",{id:"top",className:"".concat(t," app"),onClickCapture:animateClick,children:[Object(s.jsx)(N,{}),Object(s.jsxs)("main",{ref:mainRef,children:[Object(s.jsx)(I,{}),Object(s.jsx)(D,{}),Object(s.jsx)(H,{}),Object(s.jsx)(z,{})]}),Object(s.jsx)(G,{}),Object(s.jsx)(R,{})]})});n(44);Object(a.render)(Object(s.jsx)(l,{children:Object(s.jsx)(V,{})}),document.getElementById("root"))}},[[46,1,2]]]);
