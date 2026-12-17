@@ -55,7 +55,7 @@ const Navbar = () => {
           </li>
         ) : null}
       </ul>
-      
+
       <button
         type='button'
         onClick={toggleTheme}

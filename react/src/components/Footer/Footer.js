@@ -3,12 +3,14 @@ import ArrowUpwardIcon from '@material-ui/icons/ArrowUpward'
 
 const Footer = () => (
   <footer className='footer'>
-    <div >
-      <a href='#top' className='footer_btn' >
+    <div>
+      <a href='#top' className='footer_btn'>
         <ArrowUpwardIcon fontSize='large' />
       </a>
     </div>
-    <p className='footer_txt'> GitHub Portfolio developed using ReactJS and hosted on GitHub Pages | {(new Date().getFullYear())}
+    <p className='footer_txt'>
+      {' GitHub Portfolio developed using ReactJS and hosted on GitHub Pages | '}
+      {new Date().getFullYear()}
     </p>
     <p className='footer_txt'>{
       /*
