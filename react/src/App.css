@@ -152,12 +152,19 @@ main {
 }
 
 .app {
+  --header-height: 4.75rem;
+  --theme-duration: 360ms;
+  --interaction-duration: 220ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: 'Poppins', system-ui, sans-serif;
   --clr-line: color-mix(in srgb, var(--clr-fg) 16%, transparent);
   --clr-tint: color-mix(in srgb, var(--clr-primary) 13%, transparent);
   --portfolio-glow: var(--clr-tint);
   background-image: radial-gradient(ellipse 37rem 24rem at 50% 12rem, var(--portfolio-glow), transparent);
-  transition: background-color 280ms ease, color 280ms ease, --portfolio-glow 280ms ease;
+  transition:
+    background-color var(--theme-duration) var(--motion-ease),
+    color var(--theme-duration) var(--motion-ease),
+    --portfolio-glow var(--theme-duration) var(--motion-ease);
 }
 
 .app.light {
@@ -183,7 +190,7 @@ main {
 }
 
 .app .header {
-  height: 4.75rem;
+  height: var(--header-height);
   border-bottom: 1px solid var(--clr-line);
 }
 
@@ -194,11 +201,21 @@ main {
 .app .about {
   align-items: center;
   justify-content: center;
-  min-height: min(39rem, 82svh);
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
   height: auto;
   margin: 0;
   padding: clamp(4.5rem, 11vw, 8rem) 1rem 3rem;
   text-align: center;
+}
+
+.app .about,
+.app .about__greeting,
+.app .about__name,
+.app .about__role,
+.app .about__desc,
+.app .about__contact {
+  background-color: transparent;
 }
 
 .app .about__greeting {
@@ -230,7 +247,22 @@ main {
   padding: 0.55rem 1.2rem;
   border: 1px solid var(--clr-primary);
   background-color: var(--clr-tint);
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  transition:
+    background-color var(--theme-duration) var(--motion-ease),
+    border-color var(--theme-duration) var(--motion-ease),
+    color var(--theme-duration) var(--motion-ease),
+    transform var(--interaction-duration) var(--motion-ease);
+}
+
+.app .about__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.app .about__github svg,
+.app .about__github svg path {
+  background-color: transparent;
 }
 
 .app .btn-rounded-white:hover {
@@ -253,7 +285,7 @@ main {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 0.4rem;
-  transition: transform 180ms ease;
+  transition: transform var(--interaction-duration) var(--motion-ease);
 }
 
 .app .arrow a:hover {
@@ -277,6 +309,23 @@ main {
 .app .nav__theme svg {
   width: 1rem;
   height: 1rem;
+  animation: theme-icon-enter 320ms var(--motion-ease) both;
+}
+
+.app .nav__theme span,
+.app .nav__theme svg,
+.app .nav__theme svg path {
+  background-color: transparent;
+}
+
+.app .nav__theme:active,
+.app .btn-rounded-white:active {
+  transform: scale(0.97);
+}
+
+@keyframes theme-icon-enter {
+  from { opacity: 0; transform: rotate(-25deg) scale(0.8); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
 }
 
 .app #skills {
@@ -293,8 +342,9 @@ main {
 .app .projects__grid .project {
   border: 1px solid var(--clr-line);
   border-radius: 1rem;
-  transition: background-color 280ms ease, border-color 200ms ease, box-shadow 200ms ease,
-    color 280ms ease, transform 200ms ease;
+  transition: background-color var(--theme-duration) var(--motion-ease), border-color var(--theme-duration) var(--motion-ease),
+    box-shadow var(--theme-duration) var(--motion-ease),
+    color var(--theme-duration) var(--motion-ease), transform var(--interaction-duration) var(--motion-ease);
 }
 
 .app .skills__list-item {
@@ -344,11 +394,11 @@ main {
 }
 
 .section-revealed {
-  animation: section-rise 550ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  animation: section-rise 620ms var(--motion-ease) both;
 }
 
 @keyframes section-rise {
-  from { opacity: 0.45; transform: translateY(0.8rem); }
+  from { opacity: 0.2; transform: translateY(0.65rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -370,7 +420,7 @@ main {
 .app h3,
 .app .about__name,
 .app .link {
-  transition: color 280ms ease;
+  transition: color var(--theme-duration) var(--motion-ease);
 }
 
 .app .header,
@@ -378,12 +428,12 @@ main {
 .app .skills__list-item,
 .app .skills__icon,
 .app .project__stack-item {
-  transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease,
-    transform 180ms ease;
+  transition: background-color var(--theme-duration) var(--motion-ease), border-color var(--theme-duration) var(--motion-ease), color var(--theme-duration) var(--motion-ease),
+    transform var(--interaction-duration) var(--motion-ease);
 }
 
 .app .projects__grid {
-  transition: background-color 280ms ease;
+  transition: background-color var(--theme-duration) var(--motion-ease);
 }
 
 .app .nav__theme:hover,
@@ -399,11 +449,32 @@ main {
 
 @media (max-width: 600px) {
   .app .nav__list {
-    animation: nav-appear 200ms ease-out both;
+    animation: nav-appear 260ms var(--motion-ease) both;
+    transition: background-color var(--theme-duration) var(--motion-ease);
   }
 }
 
 @keyframes nav-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(-0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app .about .animate__animated {
+  animation-timing-function: var(--motion-ease);
+}
+
+.app .about__greeting.animate__fadeInUp {
+  animation-delay: 120ms;
+}
+
+.app .about__role.animate__fadeInUp {
+  animation-delay: 220ms;
+}
+
+.app .about .animate__fadeIn {
+  animation-delay: 320ms;
+}
+
+.app .arrow.animate__fadeIn {
+  animation-delay: 420ms;
 }

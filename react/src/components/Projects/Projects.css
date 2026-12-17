@@ -37,7 +37,6 @@
   }
 
   .projects__row + .projects__row {
-    margin-top: 35vh;
     top: 4.5rem;
   }
 

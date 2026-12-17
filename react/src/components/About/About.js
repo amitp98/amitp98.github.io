@@ -26,20 +26,15 @@ const About = () => {
         {social && (
           <>
             {social.github && (
-              /*
               <a
                 href={social.github}
-                aria-label='github'
-                className='link link--icon'
+                target='_blank'
+                rel='noopener noreferrer'
+                className='btn-rounded-white about__github'
               >
-                <GitHubIcon />
+                <GitHubIcon fontSize='small' />
+                GitHub
               </a>
-              */
-             <a href={social.github} target="_blank" rel="noopener noreferrer">
-              <span type='button' className='btn-rounded-white'>
-                <p className=''>GitHub</p>
-              </span>
-            </a>
             )}
 
             {social.linkedin && (
